@@ -20,6 +20,7 @@ case "$(hostname -s)" in
         alias cd_sab='cd /mnt/spool/SABnzbd/Completed'
         alias cd_mach2='cd /mnt/mach2'
         alias cd_seagatemirror='cd /mnt/seagatemirror'
+        alias cd_seagate2='cd /mnt/seagate2'
         alias cd_spool='cd /mnt/spool'
         alias cd_spool-temp='cd /mnt/spool-temp'
         alias cd_toshiba='cd /mnt/toshiba'
