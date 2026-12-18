@@ -214,7 +214,22 @@ function find_shallow() {
 	handle_help "${FUNCNAME[0]}" "$@" && return 0
 
 	if [ "$HOSTNAME" == "ix-truenas" ]; then
-		find /mnt/toshiba/Pr0n.Datasets /mnt/toshiba2/Pr0n.Datasets/ /mnt/toshiba2/SORTME/ /mnt/toshiba2/SORTME/!EXISTING_DATASETS/ /mnt/toshiba3/Pr0n.Datasets /mnt/toshiba4/SORTME /mnt/toshiba5/Pr0n.Datasets /mnt/toshiba5/Pr0n.Packs/ /mnt/toshiba6/Pr0n.Datasets/ /mnt/toshiba6/Pr0n.Packs/ /mnt/mach2/Pr0n /mnt/seagatemirror/Pr0n.Datasets -not -path "*/Incomplete/*" -maxdepth 1 -type d -iname "*$1*"
+		find /mnt/spool/SABnzbd/Completed \
+			/mnt/toshiba/Pr0n.Datasets \
+			/mnt/toshiba2/Pr0n.Datasets/ \
+			/mnt/toshiba2/SORTME/ \
+			/mnt/toshiba3/Pr0n.Datasets \
+			/mnt/toshiba4/SORTME \
+			/mnt/toshiba5/Pr0n.Datasets \
+			/mnt/toshiba5/Pr0n.Packs/ \
+			/mnt/toshiba6/Pr0n.Datasets/ \
+			/mnt/toshiba6/Pr0n.Packs/ \
+			/mnt/mach2/Pr0n \
+			/mnt/mach2/From.z2pool \
+			/mnt/seagatemirror/Pr0n.Datasets \
+			-maxdepth 1 \
+			-type d \
+			-iname "*$1*"
 	elif [ "$HOSTNAME" == "ix-truenas2" ]; then
 		find /mnt/z2pool/Pr0n /mnt/z2pool/Pr0n.Datasets /mnt/zpool/Pr0n -maxdepth 1 -type d -iname "*$1*"
 	else

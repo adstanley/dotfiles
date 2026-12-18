@@ -12,13 +12,13 @@
 ###########################################################
 # Bashrc
 
-# Declare associative array for function help
-declare -A FUNCTION_HELP
-
 ## If not running interactively, don't do anything
 # This prevents functions, aliases, and paths from being loaded 
 # unnecessarily by non-interactive shells (like scripts or sftp sessions).
 [[ $- != *i* ]] && return
+
+# Declare associative array for function help
+declare -A FUNCTION_HELP
 
 #################################################################################
 #                       Change to Modular Structure                             #
@@ -40,7 +40,7 @@ BASH_DEBUG="false"
 MODULAR_DIR="${HOME}/.github/dotfiles/bash"
 
 # Force standard byte-order sorting for this loop
-LC_COLLATE=C
+# LC_COLLATE=C
 
 # Start timer for performance measurement
 # SECONDS=0
@@ -77,7 +77,7 @@ done
 # printf "Bash modular configuration loaded in %d seconds.\n" "$SECONDS"
 
 # Cleanup variables to avoid polluting the environment
-unset full_path SECONDS BASH_DEBUG MODULAR_DIR
+unset full_path BASH_DEBUG MODULAR_DIR 
 
 #################################################################################
 #                               Installer Added                                 #

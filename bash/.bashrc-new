@@ -1,0 +1,72 @@
+
+# Exit early for non-interactive shells
+[[ $- != *i* ]] && return
+
+# Function documentation registry
+declare -A FUNCTION_HELP
+
+# Modular configuration loader
+__bashrc_init() {
+    local config_dir="${HOME}/.github/dotfiles/bash"
+    local LC_COLLATE=C
+    local debug="${BASH_DEBUG:-false}"
+    local file
+    local host
+    local os
+    local nullglob_state
+
+    host=$(hostname -s)
+    os=${OSTYPE%%-*}
+
+    # Preserve existing shell options
+    nullglob_state=$(shopt -p nullglob)
+    shopt -s nullglob
+
+    # Verify configuration directory
+    if [[ ! -d "$config_dir" ]]; then
+        printf 'Bashrc: Missing configuration directory: %s\n' \
+            "$config_dir" >&2
+
+        eval "$nullglob_state"
+        return 1
+    fi
+
+    # Load shared modules in deterministic order
+    for file in "$config_dir"/modules/*.sh; do
+        if [[ -r "$file" ]] && source "$file"; then
+            if [[ "$debug" == true ]]; then
+                printf 'Loaded: %s\n' "$file"
+            fi
+        else
+            printf 'Bashrc: Failed to load %s\n' "$file" >&2
+        fi
+    done
+
+    # Load operating system configuration
+    file="$config_dir/os/$os.sh"
+    [[ -r "$file" ]] && source "$file"
+
+    # WSL-specific configuration
+    if [[ -n ${WSL_DISTRO_NAME:-} ]]; then
+        file="$config_dir/os/wsl.sh"
+        [[ -r "$file" ]] && source "$file"
+    fi
+
+    # Load hostname-specific configuration
+    file="$config_dir/hosts/$host.sh"
+    [[ -r "$file" ]] && source "$file"
+
+    # Load machine-local, untracked configuration
+    [[ -r "$HOME/.bashrc.local" ]] && source "$HOME/.bashrc.local"
+
+    # Restore existing shell options
+    eval "$nullglob_state"
+
+    return 0
+}
+
+# Initialize configuration
+__bashrc_init
+
+# Remove bootstrap function
+unset -f __bashrc_init

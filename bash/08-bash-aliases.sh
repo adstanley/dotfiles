@@ -14,31 +14,71 @@
 #################################################################################
 
 # Directory shortcuts
-if [ "$HOSTNAME" == "ix-truenas" ]; then
-    alias cd_pron='cd /mnt/z2pool/Pr0n'
-elif [ "$HOSTNAME" == "ix-truenas2" ]; then
-    alias cd_pron='cd /mnt/z2pool/Pr0n'
-fi
+case "$(hostname -s)" in
+    ix-truenas)
+        alias cd_torrent='cd /mnt/spool/torrent'
+        alias cd_sab='cd /mnt/spool/SABnzbd/Completed'
+        alias cd_mach2='cd /mnt/mach2'
+        alias cd_seagatemirror='cd /mnt/seagatemirror'
+        alias cd_spool='cd /mnt/spool'
+        alias cd_spool-temp='cd /mnt/spool-temp'
+        alias cd_toshiba='cd /mnt/toshiba'
+        alias cd_toshiba2='cd /mnt/toshiba2'
+        alias cd_toshiba3='cd /mnt/toshiba3'
+        alias cd_toshiba4='cd /mnt/toshiba4'
+        alias cd_toshiba5='cd /mnt/toshiba5'
+        alias cd_toshiba6='cd /mnt/toshiba6'
+        ;;
+    ix-truenas2)
+        alias cd_zpool2='cd /mnt/z2pool'
+        alias cd_zpool='cd /mnt/zpool'
+        alias cd_pron='cd /mnt/z2pool/Pr0n'
+        alias cd_tv='cd /mnt/z2pool/TV'
+        alias cd_movies='cd /mnt/z2pool/Movies'
+        ;;
+esac
 
-alias cd_torrent='cd /mnt/spool/torrent'
-alias cd_sab='cd /mnt/spool/SABnzbd/Completed'
+# if [ "$HOSTNAME" == "ix-truenas" ]; then
+#     alias cd_torrent='cd /mnt/spool/torrent'
+#     alias cd_sab='cd /mnt/spool/SABnzbd/Completed'
+#     alias cd_mach2='cd /mnt/mach2'
+#     alias cd_seagatemirror='cd /mnt/seagatemirror'
+#     alias cd_spool='cd /mnt/spool'
+#     alias cd_spool-temp='cd /mnt/spool-temp'
+#     alias cd_toshiba='cd /mnt/toshiba'
+#     alias cd_toshiba2='cd /mnt/toshiba2'
+#     alias cd_toshiba3='cd /mnt/toshiba3'
+#     alias cd_toshiba4='cd /mnt/toshiba4'
+#     alias cd_toshiba5='cd /mnt/toshiba5'
+#     alias cd_toshiba6='cd /mnt/toshiba6'
+
+# elif [ "$HOSTNAME" == "ix-truenas2" ]; then
+#     alias cd_zpool2='cd /mnt/z2pool'
+#     alias cd_zpool='cd /mnt/zpool'
+#     alias cd_pron='cd /mnt/z2pool/Pr0n'
+#     alias cd_tv='cd /mnt/z2pool/TV'
+#     alias cd_movies='cd /mnt/z2pool/Movies'
+# fi
+
+# alias cd_torrent='cd /mnt/spool/torrent'
+# alias cd_sab='cd /mnt/spool/SABnzbd/Completed'
 
 # Drive shortcuts TrueNAS
-alias cd_mach2='cd /mnt/mach2'
-alias cd_seagatemirror='cd /mnt/seagatemirror'
-alias cd_spool='cd /mnt/spool'
-alias cd_spool-temp='cd /mnt/spool-temp'
-alias cd_toshiba='cd /mnt/toshiba'
-alias cd_toshiba2='cd /mnt/toshiba2'
-alias cd_toshiba3='cd /mnt/toshiba3'
-alias cd_toshiba4='cd /mnt/toshiba4'
-alias cd_toshiba5='cd /mnt/toshiba5'
-alias cd_toshiba6='cd /mnt/toshiba6'
+# alias cd_mach2='cd /mnt/mach2'
+# alias cd_seagatemirror='cd /mnt/seagatemirror'
+# alias cd_spool='cd /mnt/spool'
+# alias cd_spool-temp='cd /mnt/spool-temp'
+# alias cd_toshiba='cd /mnt/toshiba'
+# alias cd_toshiba2='cd /mnt/toshiba2'
+# alias cd_toshiba3='cd /mnt/toshiba3'
+# alias cd_toshiba4='cd /mnt/toshiba4'
+# alias cd_toshiba5='cd /mnt/toshiba5'
+# alias cd_toshiba6='cd /mnt/toshiba6'
 
 # Drive shortcuts TrueNAS2
-alias cd_pron='cd /mnt/z2pool/Pr0n'
-alias cd_zpool2='cd /mnt/z2pool'
-alias cd_zpool='cd /mnt/zpool'
+# alias cd_pron='cd /mnt/z2pool/Pr0n'
+# alias cd_zpool2='cd /mnt/z2pool'
+# alias cd_zpool='cd /mnt/zpool'
 
 # Alias to edit/reload bashrc
 alias reload='source ~/.bashrc'

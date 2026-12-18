@@ -9,32 +9,69 @@
 
 # --- FILE CONTENT STARTS HERE --- #
 
-## ANSI Escape Codes
-# Colors
-BLACK="\e[0;30m"  # Black
-RED="\e[0;31m"       # Red
-GREEN="\e[0;32m"     # Green
-YELLOW="\e[0;33m"    # Yellow
-BLUE="\e[0;34m"      # Blue
-PURPLE="\e[0;35m"    # Purple
-CYAN="\e[0;36m"      # Cyan
-WHITE="\e[0;37m"     # White
-GREEN="\e[38;5;2m"   # Green
-YELLOW="\e[38;5;11m" # Yellow
-BLUE="\e[38;5;6m"    # Blue
-RESET="\e[0m"        # Reset
+# ANSI Select Graphic Rendition (SGR) parameters
+SGR_RESET="0"
+SGR_BLACK="30"
+SGR_RED="31"
+SGR_GREEN="32"
+SGR_YELLOW="33"
+SGR_BLUE="34"
+SGR_PURPLE="35"
+SGR_CYAN="36"
+SGR_WHITE="37"
 
-# Text Attributes
-BOLD="\e[01m"      # Bold ANSI escape code
-UNDERLINE="\e[04m" # Underline ANSI escape code
-ITALIC="\e[03m"    # Italic ANSI escape code
+# Bright colors
+SGR_BRIGHT_BLACK="90"
+SGR_BRIGHT_RED="91"
+SGR_BRIGHT_GREEN="92"
+SGR_BRIGHT_YELLOW="93"
+SGR_BRIGHT_BLUE="94"
+SGR_BRIGHT_PURPLE="95"
+SGR_BRIGHT_CYAN="96"
+SGR_BRIGHT_WHITE="97"
 
+# Text attributes
+SGR_BOLD="1"
+SGR_ITALIC="3"
+SGR_UNDERLINE="4"
 
-# Colored GCC warnings and errors
-# Errors will be displayed in bold red
-# Warnings will be displayed in bold purple
-# Notes will be displayed in bold cyan
-# Carets will be displayed in bold green
-# Locus will be displayed in bold white
-# Quotes will be displayed in bold yellow
-export GCC_COLORS="error=${BOLD};${RED//\\\[/}:warning=${BOLD};${PURPLE//\\\[/}:note=${BOLD};${CYAN//\\\[/}:caret=${BOLD};${GREEN//\\\[/}:locus=${BOLD}:quote=${BOLD};${YELLOW//\\\[/}"
+# Generate ANSI escape sequence from SGR parameters
+ansi() {
+    printf '\033[%sm' "$1"
+}
+
+# ANSI escape sequences
+RESET=$(ansi "$SGR_RESET")
+BLACK=$(ansi "$SGR_BLACK")
+RED=$(ansi "$SGR_RED")
+GREEN=$(ansi "$SGR_GREEN")
+YELLOW=$(ansi "$SGR_YELLOW")
+BLUE=$(ansi "$SGR_BLUE")
+PURPLE=$(ansi "$SGR_PURPLE")
+CYAN=$(ansi "$SGR_CYAN")
+WHITE=$(ansi "$SGR_WHITE")
+
+# Bright colors
+BRIGHT_BLACK=$(ansi "$SGR_BRIGHT_BLACK")
+BRIGHT_RED=$(ansi "$SGR_BRIGHT_RED")
+BRIGHT_GREEN=$(ansi "$SGR_BRIGHT_GREEN")
+BRIGHT_YELLOW=$(ansi "$SGR_BRIGHT_YELLOW")
+BRIGHT_BLUE=$(ansi "$SGR_BRIGHT_BLUE")
+BRIGHT_PURPLE=$(ansi "$SGR_BRIGHT_PURPLE")
+BRIGHT_CYAN=$(ansi "$SGR_BRIGHT_CYAN")
+BRIGHT_WHITE=$(ansi "$SGR_BRIGHT_WHITE")
+
+# Text attributes
+BOLD=$(ansi "$SGR_BOLD")
+ITALIC=$(ansi "$SGR_ITALIC")
+UNDERLINE=$(ansi "$SGR_UNDERLINE")
+
+# Colored GCC diagnostics
+GCC_COLORS="error=${SGR_BOLD};${SGR_RED}"
+GCC_COLORS+=":warning=${SGR_BOLD};${SGR_PURPLE}"
+GCC_COLORS+=":note=${SGR_BOLD};${SGR_CYAN}"
+GCC_COLORS+=":caret=${SGR_BOLD};${SGR_GREEN}"
+GCC_COLORS+=":locus=${SGR_BOLD};${SGR_WHITE}"
+GCC_COLORS+=":quote=${SGR_BOLD};${SGR_YELLOW}"
+
+export GCC_COLORS

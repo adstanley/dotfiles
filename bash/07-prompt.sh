@@ -75,4 +75,13 @@ else
 fi
 
 # Still set basic prompt because we only use git prompt if in a git repo
-PS1="${debian_chroot:+(${debian_chroot})}${YELLOW}\u${RESET}@${GREEN}\h${RESET}:${BLUE}[\w]${RESET} > ${RESET}"
+# PS1="${debian_chroot:+(${debian_chroot})}${YELLOW}\u${RESET}@${GREEN}\h${RESET}:${BLUE}[\w]${RESET} > ${RESET}"
+
+# Construct primary prompt
+PS1="${debian_chroot:+(${debian_chroot})}"
+PS1+="\[${YELLOW}\]\u\[${RESET}\]"
+PS1+="@"
+PS1+="\[${GREEN}\]\h\[${RESET}\]"
+PS1+=":"
+PS1+="\[${BLUE}\][\w]\[${RESET}\]"
+PS1+=" > "
